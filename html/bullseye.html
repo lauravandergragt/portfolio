@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Bullseye – Case study | Laura van der Gragt</title>
+    <meta name="description" content="Case study: een VR-schiettraining, ontworpen en ontwikkeld in Unity binnen de minor Immersive Environments.">
+    <meta name="theme-color" content="#261711">
+    <meta name="color-scheme" content="dark">
+
+    <script>document.documentElement.classList.add('js');</script>
+
+    <link rel="preload" href="../fonts/Milesdane.otf" as="font" type="font/otf" crossorigin>
+    <link rel="preload" href="../fonts/Roboto-Light.ttf" as="font" type="font/ttf" crossorigin>
+
+    <link rel="stylesheet" type="text/css" href="../css/style.css">
+    <link rel="stylesheet" type="text/css" href="../css/projecten.css">
+    <link rel="icon" type="image/x-icon" href="../img/iconen-versie2/Logo.svg">
+</head>
+
+<body data-project="bullseye">
+    <a class="skip-link" href="#main">Ga naar de hoofdinhoud</a>
+
+    <header>
+        <nav aria-label="Hoofdnavigatie">
+            <a href="../index.html">Laura van der Gragt</a>
+            <ul>
+                <li><a href="../index.html#projecten">Projecten</a></li>
+                <li><a href="../index.html#about">Over mij</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li class="motion-toggle-item">
+                    <button type="button" class="motion-toggle" aria-pressed="false">Animaties pauzeren</button>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main">
+        <article aria-labelledby="case-titel">
+
+            <header class="case-hero">
+                <p class="eyebrow" data-reveal>Case study — Frontend</p>
+                <h1 id="case-titel" data-reveal>Bullseye</h1>
+                <p class="case-lead" data-reveal>Een VR-schiettraining: Hunger Games-style.</p>
+                <figure class="case-hero-media" data-reveal>
+                    <img src="../img/Bullseye/Erika-shot.png" alt="Een pistool wordt gericht op een karakter in Bullseye" fetchpriority="high" decoding="async">
+                </figure>
+            </header>
+
+            <!-- Informatie over de case: tijd, wanneer en welke rol -->
+            <dl class="case-facts" data-reveal>
+                <dt><img src="../img/icons-2026/clock.svg" alt="">Duur</dt>
+                <dd>6–7 weken</dd>
+                <dt><img src="../img/icons-2026/calendar.svg" alt="">Periode</dt>
+                <dd>November 2024 – Januari 2025</dd>
+                <dt><img src="../img/icons-2026/role.svg" alt="">Rol</dt>
+                <dd>Ontwerper &amp; developer</dd>
+            </dl>
+
+            <section class="case-section" aria-labelledby="context-titel" data-reveal>
+                <h2 id="context-titel">Context</h2>
+                <p>Bullseye is een VR-schietspel waarin de speler het opneemt tegen verschillende soorten targets die vanuit de omgeving op ze af komen. Het project is ontworpen als passieproject binnen de minor <i>Immersive Environments</i>.</p>
+                <p>Met nul ervaring in Unity en C# (wel met voorkennis in JavaScript) was het doel om een game te leveren die technisch werkt in Virtual Reality, te begrijpen is voor spelers met weinig VR-ervaring en herspeelbaar is.</p>
+            </section>
+
+            <section class="case-section" aria-labelledby="ontwerpkeuzes-titel" data-reveal>
+                <h2 id="ontwerpkeuzes-titel">Ontwerpkeuzes</h2>
+                <p>Een speelronde duurt maximaal twee minuten, wat goed werkt voor snelle opeenvolgende pogingen.</p>
+                <p>Er zijn drie kernacties in het spel:</p>
+                <ol class="steps">
+                    <li><p>Het wapen oppakken.</p></li>
+                    <li><p>Schieten met de trigger-knop.</p></li>
+                    <li><p>Pauzeren met de X-knop (op de Meta Quest 2).</p></li>
+                </ol>
+            </section>
+
+            <!-- Hoeveel testpersonen -->
+            <ul class="case-stats" data-reveal>
+                <li>
+                    <img src="../img/icons-2026/testpersonen.svg" alt="">
+                    <p><span class="stat-number">8</span> <span class="stat-label">testpersonen in de prototype fase</span></p>
+                </li>
+                <li>
+                    <img src="../img/icons-2026/interview.svg" alt="">
+                    <p><span class="stat-number">20+</span> <span class="stat-label">spelers van het eindproduct</span></p>
+                </li>
+            </ul>
+
+            <section class="case-section" aria-labelledby="testen-titel" data-reveal>
+                <h2 id="testen-titel">Iteratief testen</h2>
+                <p>In de vroege tests bleek dat de virtuele ruimte te klein aanvoelde, waardoor de targets te snel op de speler afkwamen. Ook waren de spelers verward over of ze gewonnen of verloren hadden.</p>
+                <p>Dit leidde tot het inzetten van audio-cues en gedragsdiversiteit van targets. Elk succesvol schot geeft direct auditieve bevestiging en zijn er duidelijke geluidseffecten en UI-schermen toegevoegd voor winst en verlies.</p>
+                <p>Om te zorgen dat het spel spannend blijft, heeft ieder target een uniek gedrag. Sommige rennen snel, een ander schiet pijlen. Specifieke karakters voeren eerst een animatie uit, zoals van een verdieping afspringen.</p>
+            </section>
+
+            <section class="case-section" aria-labelledby="development-titel" data-reveal>
+                <h2 id="development-titel">Development</h2>
+                <p>Het spel bevat 6 actieve targets (plus een tutorial-target genaamd Roberto). Om ervoor te zorgen dat geen enkele sessie identiek is, krijgen de targets een startvertraging toegewezen uit een willekeurige lijst met delays. Zodra de vertraging voorbij is, wordt de mesh van het target zichtbaar en begint de bewegingslogica.</p>
+                <p>Zodra een target of een pijl de speler raakt, worden de targets vernietigd en verschijnt er een verlies-UI. Als de speler alle targets heeft uitgeschakeld, wordt de win-UI geactiveerd.</p>
+            </section>
+
+            <section class="case-section" aria-labelledby="resultaat-titel" data-reveal>
+                <h2 id="resultaat-titel">Resultaat</h2>
+                <p>Het resultaat is een kort VR-schietspel die door grote groepen mensen in een korte tijd achter elkaar gespeeld kan worden. Tijdens de eindexpositie van de minor werd het spel vrijwel continu gespeeld.</p>
+            </section>
+
+            <section class="case-section" aria-labelledby="video-titel" data-reveal>
+                <h2 id="video-titel">Video</h2>
+                <figure class="video">
+                    <iframe
+                        src="https://youtube.com/embed/7x9FGf6Fqbs?si=flnRNAUjsS8dO03P"
+                        title="Video van Bullseye"
+                        loading="lazy"
+                        allow="encrypted-media; picture-in-picture"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        allowfullscreen></iframe>
+                    <figcaption>
+                        Video van Bullseye.
+                        <a href="https://www.youtube.com/watch?v=7x9FGf6Fqbs" target="_blank" rel="noopener noreferrer">Bekijk op YouTube<span class="sr-only"> (opent in een nieuw tabblad)</span></a>
+                    </figcaption>
+                </figure>
+            </section>
+        </article>
+
+        <nav class="case-next" aria-label="Meer projecten" data-reveal>
+            <a class="case-next-link" href="./sturing.html">
+                <span class="eyebrow">Zie meer projecten · Volgend project</span>
+                <span class="case-next-title">Sturing van Reizigers</span>
+            </a>
+            <a class="button button--ghost" href="../index.html#projecten">Alle projecten</a>
+        </nav>
+    </main>
+
+    <footer id="contact">
+        <h2>Laura van der Gragt</h2>
+        <address>
+            <p>
+                <span lang="en">Let's get in contact!</span> Ik ben te bereiken via
+                <a href="mailto:vandergragtlaura@gmail.com">vandergragtlaura@gmail.com</a>, of via
+                <a href="https://www.linkedin.com/in/laura-van-der-gragt/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opent in een nieuw tabblad)</span></a>.
+            </p>
+        </address>
+    </footer>
+
+    <script src="../js/script.js" defer></script>
+    
+</body>
+
+</html>

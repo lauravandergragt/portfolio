@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Laura van der Gragt – UX Researcher &amp; Designer | Portfolio</title>
+    <meta name="description" content="Portfolio van Laura van der Gragt, UX Researcher &amp; Designer. Case studies over toegankelijkheid, immersive design en front-end development.">
+    <meta name="theme-color" content="#261711">
+    <meta name="color-scheme" content="dark">
+
+    <script>document.documentElement.classList.add('js');</script>
+
+    <link rel="preload" href="./fonts/Milesdane.otf" as="font" type="font/otf" crossorigin>
+    <link rel="preload" href="./fonts/Roboto-Light.ttf" as="font" type="font/ttf" crossorigin>
+
+    <link rel="stylesheet" type="text/css" href="./css/style.css">
+    <link rel="stylesheet" type="text/css" href="./css/index.css">
+    <link rel="icon" type="image/x-icon" href="./img/iconen-versie2/Logo.svg">
+</head>
+
+<body>
+    <a class="skip-link" href="#main">Ga naar de hoofdinhoud</a>
+
+    <header>
+        <nav aria-label="Hoofdnavigatie">
+            <a href="./index.html">Laura van der Gragt</a>
+            <ul>
+                <li><a href="#projecten">Projecten</a></li>
+                <li><a href="#about">Over mij</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li class="motion-toggle-item">
+                    <button type="button" class="motion-toggle" aria-pressed="false">Animaties pauzeren</button>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main">
+
+        <!-- Intro -->
+        <section class="intro" aria-labelledby="intro-titel">
+            <p class="eyebrow" data-reveal>Portfolio</p>
+            <h1 id="intro-titel" data-reveal>Hi! Ik ben <span class="highlight">Laura</span></h1>
+            <p class="lead" data-reveal>Een UX Researcher &amp; Designer.</p>
+            <p class="intro-actions" data-reveal>
+                <a class="button" href="#projecten">Bekijk mijn werk</a>
+                <a class="button button--ghost" href="#contact">Neem contact op</a>
+            </p>
+        </section>
+
+        <!-- Uitgelicht werk -->
+        <section class="portfolio" id="projecten" aria-labelledby="uitgelicht-titel">
+            <header class="section-head" data-reveal>
+                <hgroup>
+                    <p class="eyebrow">Selectie</p>
+                    <h2 id="uitgelicht-titel">Uitgelicht werk</h2>
+                </hgroup>
+
+                <fieldset class="widget">
+                    <legend class="sr-only">Filter projecten</legend>
+                    <label><input type="radio" name="filter" value="all" checked><span>Alle</span></label>
+                    <label><input type="radio" name="filter" value="ux"><span>UX</span></label>
+                    <label><input type="radio" name="filter" value="frontend"><span>Frontend</span></label>
+                </fieldset>
+
+                <menu class="slider-controls">
+                    <li><button type="button" class="slider-btn slider-prev" aria-label="Vorige projecten"></button></li>
+                    <li><button type="button" class="slider-btn slider-next" aria-label="Volgende projecten"></button></li>
+                </menu>
+            </header>
+
+            <output class="sr-only" id="filter-status"></output>
+
+            <ul class="project-slider" id="project-slider" aria-label="Uitgelichte projecten" tabindex="0" data-reveal>
+                <li class="project-slide" data-category="ux">
+                    <article>
+                        <figure>
+                            <img src="./img/sturing-1.png" alt="Simulatie van Utrecht Centraal in het Immersive Lab" loading="lazy" decoding="async">
+                        </figure>
+                        <p class="card-tag">UX · Case study</p>
+                        <h3><a class="card-link" href="./html/sturing.html">Sturing van reizigers</a></h3>
+                        <p>Een concept waarin projecties worden gebruikt om reizigers van de geleidelijnen te laten stappen voor visueel beperkte reizigers.</p>
+                    </article>
+                </li>
+
+                <li class="project-slide" data-category="ux">
+                    <article>
+                        <figure>
+                            <img src="./img/utrechts-lucht/images/banner-v2-utrechts-lucht.webp" alt="Banner van Utrechts Lucht" loading="lazy" decoding="async">
+                        </figure>
+                        <p class="card-tag">UX · Case study</p>
+                        <h3><a class="card-link" href="./html/utrechts-lucht.html">Utrechts Lucht</a></h3>
+                        <p>Plaats ventilatoren in de ruimten van klanten met Augmented Reality.</p>
+                    </article>
+                </li>
+
+                <li class="project-slide" data-category="ux">
+                    <article>
+                        <figure>
+                            <img src="./img/berrypicking/moduleselector.png" alt="Moduleselector van de Berry Picking VR-training" loading="lazy" decoding="async">
+                        </figure>
+                        <p class="card-tag">UX · Case study</p>
+                        <h3><a class="card-link" href="./html/berrypicking.html">Berry picking in VR</a></h3>
+                        <p>Een meertalige, laaggeletterde trainingsmodule voor seizoensplukkers.</p>
+                    </article>
+                </li>
+
+                <li class="project-slide" data-category="frontend">
+                    <article>
+                        <figure>
+                            <img src="./img/Bullseye/Erika-shot.png" alt="Een pistool wordt gericht op een karakter in het VR-project Bullseye" loading="lazy" decoding="async">
+                        </figure>
+                        <p class="card-tag">Frontend · Case study</p>
+                        <h3><a class="card-link" href="./html/bullseye.html">Bullseye</a></h3>
+                        <p>Een VR-schiettraining: Hunger Games-style.</p>
+                    </article>
+                </li>
+            </ul>
+        </section>
+
+        <!-- Over mij -->
+        <section class="about" id="about" aria-labelledby="about-titel">
+            <header class="about-lead" data-reveal>
+                <hgroup>
+                    <p class="eyebrow">Wie ben ik</p>
+                    <h2 id="about-titel">Over mij</h2>
+                </hgroup>
+
+                <p class="roles-lead">Ik ben een…</p>
+                <ul class="roles">
+                    <li>UI/UX Designer</li>
+                    <li>UI/UX Researcher</li>
+                    <li>Accessibility Designer</li>
+                    <li>Immersive Designer</li>
+                    <li>Front-end Developer</li>
+                </ul>
+            </header>
+
+            <p data-reveal>Wat mij het meest aanspreekt in dit vak is de grote diversiteit. Elk project is een nieuw probleem dat ik kan oplossen. Van digitale mogelijkheden in Virtual Reality tot tastbare oplossingen in de fysieke wereld. Ik houd mijn spectrum breed.</p>
+            <p data-reveal>Toegankelijkheid staat daarin altijd voorop. Mijn ontwerpen wil ik voor iedereen laten werken om niemand buiten te sluiten. Met een frisse blik zoek ik naar nieuwe, inclusieve oplossingen. Sturing van Reizigers is een van deze oplossingen.</p>
+            <p data-reveal>Naast ontwerpen ontspan ik het liefst met een goed boek en een warme chocolademelk. Bij voorkeur een klassieker zoals Sherlock Holmes. Daarnaast maak ik graag foto’s, waarvan een aantal recenten hieronder te zien zijn.</p>
+            <a class="button" href="mailto:vandergragtlaura@gmail.com" data-reveal><span lang="en">Let's get in contact!</span></a>
+
+            <ul class="aboutphoto">
+                <li data-reveal><img src="./img/about-photos/6R4A8040 2.jpeg" alt="Persoonlijke foto met groen op de achtergrond" loading="lazy" decoding="async"></li>
+                <li data-reveal><img src="./img/about-photos/4676ab21-da61-4641-99f3-21b4b6122772.JPG" alt="Foto van de zee bij zonsondergang" loading="lazy" decoding="async"></li>
+                <li data-reveal><img src="./img/about-photos/6R4A8093 2.jpeg" alt="Persoonlijke foto, omhoog kijkend naar groen" loading="lazy" decoding="async"></li>
+                <li data-reveal><img src="./img/about-photos/IMG_2892.jpeg" alt="Foto van een kat die naar rechts kijkt, licht valt op hem" loading="lazy" decoding="async"></li>
+                <li data-reveal><img src="./img/about-photos/6R4A8136 2.jpeg" alt="Persoonlijke foto in de stad met groen op de achtergrond" loading="lazy" decoding="async"></li>
+                <li data-reveal><img src="./img/about-photos/IMG_2188.jpeg" alt="Foto van een zwaan, gemaakt vanuit een boot" loading="lazy" decoding="async"></li>
+            </ul>
+
+            <section aria-labelledby="werk-titel" data-reveal>
+                <h3 id="werk-titel">Werkervaring</h3>
+                <ul class="ervaring-grid">
+                    <li>
+                        <h4>Concept Designer</h4>
+                        <img src="./img/icons-2026/vr.svg" alt="">
+                        <p>
+                            <span class="ervaring-org">VR Owl – Stage</span>
+                            <span class="ervaring-datum">Sept. 2025 – jan. 2026</span>
+                        </p>
+                    </li>
+                    <li>
+                        <h4>Accessibility Research</h4>
+                        <img src="./img/icons-2026/interview.svg" alt="">
+                        <p>
+                            <span class="ervaring-org">Koninklijke Visio – Stage</span>
+                            <span class="ervaring-datum">Feb. 2024 – apr. 2024</span>
+                        </p>
+                    </li>
+                </ul>
+            </section>
+
+            <section aria-labelledby="school-titel" data-reveal>
+                <h3 id="school-titel">Scholing</h3>
+                <ul class="ervaring-grid">
+                    <li>
+                        <h4>Communication and Multimedia Design</h4>
+                        <img src="./img/icons-2026/scholing.svg" alt="">
+                        <p>
+                            <span class="ervaring-org">Hogeschool van Amsterdam</span>
+                            <span class="ervaring-datum">2022 – 2026</span>
+                        </p>
+                    </li>
+                </ul>
+            </section>
+        </section>
+
+        <!-- Alle projecten -->
+        <section class="portfolioprojectcontainer" aria-labelledby="portfolio-titel">
+            <header class="section-head section-head--center" data-reveal>
+                <hgroup>
+                    <p class="eyebrow">Case studies</p>
+                    <h2 id="portfolio-titel">Portfolio</h2>
+                </hgroup>
+            </header>
+
+            <ol class="project-list">
+                <li class="portfolioproject" data-reveal>
+                    <figure>
+                        <img src="./img/sturing-1.png" alt="Simulatie van Utrecht Centraal in het Immersive Lab" loading="lazy" decoding="async">
+                    </figure>
+                    <h3><a class="card-link" href="./html/sturing.html">Sturing van Reizigers</a></h3>
+                    <p>Het vrijhouden van de geleidelijnen op treinstations voor blinde en slechtziende reizigers.</p>
+                </li>
+
+                <li class="portfolioproject" data-reveal>
+                    <figure>
+                        <!-- Let op: vervang dit door de afbeelding die je bedoelde (de oude code gebruikte hier sturing-1.png) -->
+                        <img src="./img/utrechts-lucht/images/banner-v2-utrechts-lucht.webp" alt="Banner van Utrechts Lucht, een augmented-reality-app voor het plaatsen van ventilatoren" loading="lazy" decoding="async">
+                    </figure>
+                    <h3><a class="card-link" href="./html/utrechts-lucht.html">Utrechts Lucht</a></h3>
+                    <p>Plaats ventilatoren in de ruimten van klanten met Augmented Reality.</p>
+                </li>
+
+                <li class="portfolioproject" data-reveal>
+                    <figure>
+                        <img src="./img/berrypicking-2.png" alt="Bessen worden geplukt in VR, uit de case study Berry Picking" loading="lazy" decoding="async">
+                    </figure>
+                    <h3><a class="card-link" href="./html/berrypicking.html">Berry Picking</a></h3>
+                    <p>Een meertalige, laaggeletterde trainingsmodule voor seizoensplukkers.</p>
+                </li>
+
+                <li class="portfolioproject" data-reveal>
+                    <figure>
+                        <img src="./img/Bullseye/Erika-shot.png" alt="Een pistool wordt gericht op een karakter in Bullseye" loading="lazy" decoding="async">
+                    </figure>
+                    <h3><a class="card-link" href="./html/bullseye.html">Bullseye</a></h3>
+                    <p>Een VR-schiettraining: Hunger Games-style.</p>
+                </li>
+            </ol>
+        </section>
+    </main>
+
+    <footer id="contact">
+        <h2>Laura van der Gragt</h2>
+        <address>
+            <p>
+                <span lang="en">Let's get in contact!</span> Ik ben te bereiken via
+                <a href="mailto:vandergragtlaura@gmail.com">vandergragtlaura@gmail.com</a>, of via
+                <a href="https://www.linkedin.com/in/laura-van-der-gragt/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opent in een nieuw tabblad)</span></a>.
+            </p>
+        </address>
+    </footer>
+
+    <script src="./js/script.js" defer></script>
+    <script src="./js/contact.js" defer></script>
+</body>
+
+</html>

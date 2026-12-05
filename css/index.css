@@ -1,0 +1,580 @@
+/* ==========================================================================
+   Homepage
+   ========================================================================== */
+body {
+    background-image:
+        radial-gradient(60rem 36rem at 90% -6%, rgb(116 140 109 / .16), transparent 70%),
+        radial-gradient(44rem 30rem at -10% 45%, rgb(114 101 95 / .14), transparent 70%);
+    background-repeat: no-repeat;
+}
+
+main {
+    width: min(100% - 2 * var(--gutter), var(--max));
+    margin-inline: auto;
+}
+
+main > section {
+    padding-block: clamp(4rem, 9vw, 8rem);
+}
+
+main > section + section {
+    border-top: 1px solid var(--line);
+}
+
+/* ==========================================================================
+   Intro
+   ========================================================================== */
+.intro {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 1.25rem;
+    min-height: min(46rem, calc(100svh - 4rem));
+}
+
+.intro h1 {
+    font-size: clamp(3rem, 1rem + 9vw, 8rem);
+    line-height: 1;
+    letter-spacing: -.02em;
+}
+
+.lead {
+    font-size: clamp(1.25rem, 1rem + 1.2vw, 2rem);
+    line-height: 1.4;
+    color: var(--text-muted);
+}
+
+.intro-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem;
+    margin-top: 1rem;
+}
+
+.highlight {
+    display: inline-block;
+    white-space: nowrap;
+    font-family: var(--font-display);
+    color: var(--sage);
+    animation: cycle-fonts 6s steps(1, end) infinite;
+}
+
+/* ==========================================================================
+   Sectiekop
+   ========================================================================== */
+.section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem 2rem;
+    margin-bottom: clamp(2rem, 4vw, 3.5rem);
+}
+
+.section-head hgroup {
+    flex: 1 1 16rem;
+}
+
+.section-head--center {
+    justify-content: center;
+    text-align: center;
+}
+
+/* ==========================================================================
+   Filter (radioknoppen als segmented control)
+   ========================================================================== */
+.widget {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: .25rem;
+    padding: .25rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+}
+
+.widget label {
+    position: relative;
+    display: inline-flex;
+}
+
+.widget input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.widget span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.5rem;
+    padding: .3em 1.15em;
+    border-radius: 999px;
+    font-size: .95rem;
+    letter-spacing: .03em;
+    transition: background-color .3s var(--ease), color .3s var(--ease);
+}
+
+.widget label:hover span {
+    background: rgb(242 242 242 / .12);
+}
+
+.widget input:checked + span {
+    background: var(--text);
+    color: var(--bg);
+}
+
+.widget input:focus-visible + span {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+}
+
+/* ==========================================================================
+   Slider-knoppen (pijl als CSS-masker: geen extra markup)
+   ========================================================================== */
+.slider-controls {
+    display: flex;
+    gap: .5rem;
+}
+
+.slider-btn {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 50%;
+    transition: background-color .3s var(--ease), color .3s var(--ease), opacity .3s var(--ease);
+}
+
+.slider-btn::before {
+    content: "";
+    width: 1.25rem;
+    height: 1.25rem;
+    background: currentColor;
+    -webkit-mask: var(--icon) center / contain no-repeat;
+    mask: var(--icon) center / contain no-repeat;
+}
+
+.slider-prev {
+    --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 12H5M11 6l-6 6 6 6'/%3E%3C/svg%3E");
+}
+
+.slider-next {
+    --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E");
+}
+
+.slider-btn:hover:not([aria-disabled="true"]) {
+    background: var(--text);
+    color: var(--bg);
+}
+
+.slider-btn[aria-disabled="true"] {
+    opacity: .35;
+    cursor: default;
+}
+
+/* ==========================================================================
+   Projectslider
+   ========================================================================== */
+.project-slider {
+    --gap: clamp(1rem, 3vw, 2rem);
+    --bleed: .75rem; /* ruimte zodat de focusring niet wordt afgeknipt */
+
+    display: flex;
+    gap: var(--gap);
+    margin: calc(-1 * var(--bleed));
+    padding: var(--bleed) var(--bleed) 1.5rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--bleed);
+    scrollbar-width: thin;
+    scrollbar-color: var(--taupe) transparent;
+    -webkit-overflow-scrolling: touch;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .project-slider {
+        scroll-behavior: smooth;
+    }
+}
+
+.project-slide {
+    flex: 0 0 min(86%, 34rem);
+    scroll-snap-align: start;
+}
+
+.project-slide article {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .6rem;
+    height: 100%;
+}
+
+.project-slide figure,
+.portfolioproject figure {
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--taupe);
+}
+
+.project-slide figure {
+    align-self: stretch;
+    aspect-ratio: 4 / 3;
+    margin-bottom: .9rem;
+}
+
+.project-slide img,
+.portfolioproject img {
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1.2s var(--ease);
+}
+
+.project-slide:hover img,
+.portfolioproject:hover img {
+    transform: scale(1.04);
+}
+
+.card-tag {
+    font-size: .8125rem;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--sage-light);
+    line-height: 1.4;
+}
+
+.project-slide article > p:not(.card-tag),
+.portfolioproject p {
+    max-width: 42ch;
+    font-size: 1rem;
+    color: var(--text-muted);
+}
+
+/* Titel is de link; de hele kaart is klikbaar via ::before. Pijl is decoratief (lege alt-tekst). */
+.card-link {
+    text-decoration: underline;
+    text-decoration-color: var(--line-strong);
+    text-decoration-thickness: 1px;
+    text-underline-offset: .3em;
+    transition: text-decoration-color .3s var(--ease);
+}
+
+.card-link::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+.card-link::after {
+    content: "→";
+    content: "→" / "";
+    display: inline-block;
+    margin-left: .4em;
+    transition: transform .4s var(--ease);
+}
+
+.card-link:hover {
+    text-decoration-color: var(--sage-light);
+}
+
+.project-slide:hover .card-link::after,
+.portfolioproject:hover .card-link::after,
+.card-link:focus-visible::after {
+    transform: translateX(.35em);
+}
+
+/* Extra focusring rond de hele kaart, bovenop de ring van de link zelf */
+.project-slide article:has(:focus-visible),
+.portfolioproject:has(:focus-visible) {
+    outline: 3px solid var(--focus);
+    outline-offset: 6px;
+    border-radius: 12px;
+}
+
+@media (min-width: 48em) {
+    .project-slide {
+        flex-basis: calc((100% - var(--gap)) / 2);
+    }
+}
+
+/* ==========================================================================
+   Over mij: grid direct op de <section>
+   ========================================================================== */
+.about {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem clamp(2rem, 5vw, 4rem);
+}
+
+.about-lead {
+    display: grid;
+    gap: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.about > p {
+    max-width: 62ch;
+    color: var(--text-muted);
+}
+
+.about > .button {
+    justify-self: start;
+    margin-top: .5rem;
+}
+
+.roles-lead {
+    margin-bottom: -1rem;
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    color: var(--text-muted);
+}
+
+/* Rollen: één echte lijst, de items lossen in elkaar op (geen verborgen kopie nodig) */
+.roles {
+    display: grid;
+    font-family: var(--font-display);
+    font-size: clamp(1.1rem, .6rem + 2.6vw, 2rem);
+    line-height: 1.4;
+    color: var(--sage-light);
+}
+
+.roles li {
+    grid-area: 1 / 1;
+    opacity: 0;
+    white-space: nowrap;
+    animation: role-cycle 15s ease infinite;
+}
+
+.roles li:nth-child(2) { animation-delay: 3s; }
+.roles li:nth-child(3) { animation-delay: 6s; }
+.roles li:nth-child(4) { animation-delay: 9s; }
+.roles li:nth-child(5) { animation-delay: 12s; }
+
+@media (min-width: 40em) {
+    .roles {
+        text-transform: uppercase;
+        letter-spacing: .05em;
+    }
+}
+
+/* Zonder animatie: alle rollen tegelijk, onder elkaar */
+@media (prefers-reduced-motion: reduce) {
+    .roles li {
+        grid-area: auto;
+        opacity: 1;
+        white-space: normal;
+    }
+}
+
+html[data-motion="paused"] .roles li {
+    grid-area: auto;
+    opacity: 1;
+    white-space: normal;
+}
+
+/* Foto's */
+.aboutphoto {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(.75rem, 3vw, 2rem);
+    margin-block: clamp(2.5rem, 6vw, 5rem);
+}
+
+.aboutphoto img {
+    aspect-ratio: 4 / 5;
+    height: auto;
+    object-fit: cover;
+    border: 1px solid var(--line);
+    border-radius: 999px 999px 1rem 1rem; /* zachte boog als knipoog naar je ronde foto's */
+}
+
+@media (min-width: 45em) {
+    .aboutphoto {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .aboutphoto li:nth-child(3n + 2) {
+        margin-top: clamp(1.5rem, 5vw, 4rem);
+    }
+}
+
+/* Werkervaring en scholing */
+.about > section h3 {
+    margin-bottom: 1.25rem;
+    font-size: 1.4rem;
+}
+
+.ervaring-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.ervaring-grid li {
+    display: grid;
+    grid-template-columns: 2.5rem 1fr;
+    column-gap: 1.1rem;
+    align-items: start;
+    padding: 1.25rem 1.5rem;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background-color: rgb(114 101 95 / .14);
+    transition: border-color .4s var(--ease), background-color .4s var(--ease);
+}
+
+.ervaring-grid li:hover {
+    border-color: var(--taupe);
+    background-color: rgb(114 101 95 / .24);
+}
+
+.ervaring-grid li img {
+    order: -1;
+    grid-row: 1 / span 2;
+    grid-column: 1;
+    width: 2rem;
+    margin-top: .2rem;
+    filter: invert();
+}
+
+.ervaring-grid h4 {
+    grid-column: 2;
+    font-size: 1.2rem;
+}
+
+.ervaring-grid p {
+    grid-row: 2;
+    grid-column: 2;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--text-muted);
+}
+
+.ervaring-org,
+.ervaring-datum {
+    display: block;
+}
+
+@media (min-width: 60em) {
+    .about {
+        grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    }
+
+    .about-lead {
+        grid-column: 1;
+        grid-row: 1 / span 4;
+        align-self: start;
+        position: sticky;
+        top: 7rem;
+    }
+
+    .about > p,
+    .about > .button {
+        grid-column: 2;
+    }
+
+    .aboutphoto {
+        grid-column: 1 / -1;
+        grid-row: 5;
+    }
+
+    .about > section:nth-of-type(1) {
+        grid-column: 1;
+        grid-row: 6;
+    }
+
+    .about > section:nth-of-type(2) {
+        grid-column: 2;
+        grid-row: 6;
+    }
+}
+
+/* ==========================================================================
+   Portfolio-lijst: grid direct op de <li>
+   ========================================================================== */
+.project-list {
+    display: grid;
+    gap: clamp(3rem, 7vw, 6rem);
+    counter-reset: project;
+}
+
+.portfolioproject {
+    position: relative;
+    display: grid;
+    gap: .9rem;
+    counter-increment: project;
+}
+
+.portfolioproject figure {
+    order: -1;
+    aspect-ratio: 16 / 10;
+    margin-bottom: .6rem;
+    border-radius: 12px;
+}
+
+.portfolioproject::before {
+    content: counter(project, decimal-leading-zero);
+    content: counter(project, decimal-leading-zero) / "";
+    font-family: var(--font-display);
+    font-size: 1rem;
+    letter-spacing: .14em;
+    color: var(--sage-light);
+}
+
+.portfolioproject h3 {
+    font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.4rem);
+}
+
+@media (min-width: 68.75em) {
+    .portfolioproject {
+        grid-template-columns: 1fr 1.4fr;
+        grid-template-rows: 1fr auto auto auto 1fr;
+        column-gap: clamp(2rem, 5vw, 4rem);
+    }
+
+    .portfolioproject figure {
+        grid-column: 2;
+        grid-row: 1 / -1;
+        order: 0;
+        margin: 0;
+    }
+
+    .portfolioproject::before { grid-column: 1; grid-row: 2; }
+    .portfolioproject h3      { grid-column: 1; grid-row: 3; }
+    .portfolioproject p       { grid-column: 1; grid-row: 4; }
+
+    .portfolioproject:nth-child(even) {
+        grid-template-columns: 1.4fr 1fr;
+    }
+
+    .portfolioproject:nth-child(even) figure { grid-column: 1; }
+    .portfolioproject:nth-child(even)::before,
+    .portfolioproject:nth-child(even) h3,
+    .portfolioproject:nth-child(even) p { grid-column: 2; }
+}
+
+/* ==========================================================================
+   Keyframes
+   ========================================================================== */
+@keyframes cycle-fonts {
+    0%   { font-family: 'Gill Sans MT', 'Gill Sans', sans-serif; }
+    20%  { font-family: Arial, Helvetica, sans-serif; }
+    40%  { font-family: Georgia, serif; }
+    60%  { font-family: 'Trebuchet MS', sans-serif; }
+    80%  { font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif; }
+}
+
+/* 5 rollen × 3 s = 15 s; elk item is ±2,5 s zichtbaar en vloeit over in het volgende */
+@keyframes role-cycle {
+    0%        { opacity: 0; transform: translateY(.5em); }
+    3%, 17%   { opacity: 1; transform: none; }
+    20%, 100% { opacity: 0; transform: translateY(-.5em); }
+}

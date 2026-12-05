@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Berry picking VR training – Case study | Laura van der Gragt</title>
+    <meta name="description" content="Case study: een meertalige, laaggeletterde VR-trainingsmodule voor seizoensplukkers, ontworpen bij VR Owl.">
+    <meta name="theme-color" content="#261711">
+    <meta name="color-scheme" content="dark">
+
+    <script>document.documentElement.classList.add('js');</script>
+
+    <link rel="preload" href="../fonts/Milesdane.otf" as="font" type="font/otf" crossorigin>
+    <link rel="preload" href="../fonts/Roboto-Light.ttf" as="font" type="font/ttf" crossorigin>
+
+    <link rel="stylesheet" type="text/css" href="../css/style.css">
+    <link rel="stylesheet" type="text/css" href="../css/projecten.css">
+    <link rel="icon" type="image/x-icon" href="../img/iconen-versie2/Logo.svg">
+</head>
+
+<body data-project="berrypicking">
+    <a class="skip-link" href="#main">Ga naar de hoofdinhoud</a>
+
+    <header>
+        <nav aria-label="Hoofdnavigatie">
+            <a href="../index.html">Laura van der Gragt</a>
+            <ul>
+                <li><a href="../index.html#projecten">Projecten</a></li>
+                <li><a href="../index.html#about">Over mij</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li class="motion-toggle-item">
+                    <button type="button" class="motion-toggle" aria-pressed="false">Animaties pauzeren</button>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main">
+        <article aria-labelledby="case-titel">
+
+            <header class="case-hero">
+                <p class="eyebrow" data-reveal>Case study — UX</p>
+                <h1 id="case-titel" data-reveal>Berry picking VR training</h1>
+                <p class="case-lead" data-reveal>Een meertalige, laaggeletterde trainingsmodule voor seizoensplukkers.</p>
+                <figure class="case-hero-media" data-reveal>
+                    <img src="../img/berrypicking-2.png" alt="Bessen worden geplukt in VR, uit de trainingsmodule" fetchpriority="high" decoding="async">
+                </figure>
+            </header>
+
+            <!-- Informatie over de case: tijd, wanneer en welke rol -->
+            <dl class="case-facts" data-reveal>
+                <dt><img src="../img/icons-2026/clock.svg" alt="">Duur</dt>
+                <dd>~ 10 weken</dd>
+                <dt><img src="../img/icons-2026/calendar.svg" alt="">Periode</dt>
+                <dd>Sept. 2025 – jan. 2026</dd>
+                <dt><img src="../img/icons-2026/role.svg" alt="">Rol</dt>
+                <dd>Concepter bij VR Owl</dd>
+            </dl>
+
+            <section class="case-section" aria-labelledby="context-titel" data-reveal>
+                <h2 id="context-titel">Context</h2>
+                <p>De klant is een familiebedrijf gespecialiseerd in de ontwikkeling en verkoop van fruit. In de zomer hebben ze seizoensplukkers die getraind worden in rijpheidsherkenning, het voorzichtig losmaken van bessen, een efficiënte plukflow, het correct hanteren van de bessen en hygiene. Deze training duurt echter lang en wilt de klant efficiënter maken door middel van een VR-training.</p>
+                <p>De klant vroeg voor een meertalige, laaggeletterde trainingsmodule waar prestatie-indicatoren bijgehouden worden.</p>
+            </section>
+
+            <section class="case-section" aria-labelledby="uitdagingen-titel" data-reveal>
+                <h2 id="uitdagingen-titel">De belangrijkste uitdagingen</h2>
+                <ol class="steps">
+                    <li><p>De doelgroep spreekt verschillende talen (waaronder Arabisch en Tamazight) en heeft wisselende niveaus van geletterdheid.</p></li>
+                    <li><p>De plukkers hebben weinig tot geen ervaring met Virtual Reality.</p></li>
+                </ol>
+            </section>
+
+            <section class="case-section" aria-labelledby="randvoorwaarden-titel" data-reveal>
+                <h2 id="randvoorwaarden-titel">Randvoorwaarden</h2>
+                <ol class="key-points">
+                    <li><p>Vanwege complexiteit moeten interacties (plukken, sorteren, UI) met slechts één knop worden uitgevoerd: de trigger-knop.</p></li>
+                    <li><p>De training moet leunen op voice-overs, duidelijke pictogrammen en intuïtieve visualisaties.</p></li>
+                    <li><p>Om fysieke veiligheid te garanderen en motion sickness te voorkomen, moet de gebruiker op één vaste plek blijven staan. De interactieve objecten bevinden zich in armlengte.</p></li>
+                    <li><p>De training moet snel op te starten zijn via Plug-and-Play.</p></li>
+                    <li><p>De flow van de training moet de vooruitgang van de prestatie-indicatoren weergeven.</p></li>
+                </ol>
+            </section>
+
+            <section class="case-section" aria-labelledby="ontwerp-titel" data-reveal>
+                <h2 id="ontwerp-titel">Ontwerpbeslissingen</h2>
+                <p>De belangrijkste ontwerp uitdaging was het simuleren van gevoel in een VR-omgeving om te voorkomen dat het besje geplet wordt. Hiervoor hebben we drukfases bedacht.</p>
+
+                <ol class="fases">
+                    <li>
+                        <p class="fase-label">&#8531; indrukken</p>
+                        <p>Geen actie</p>
+                    </li>
+                    <li>
+                        <p class="fase-label">&#8532; indrukken</p>
+                        <p>De 'sweet spot'. De controller geeft een subtiele trilling (haptische feedback) om aan te geven dat de bes vastgepakt is. Na kort vasthouden is de bes geplukt.</p>
+                    </li>
+                    <li>
+                        <p class="fase-label">100% indrukken</p>
+                        <p>De bes wordt geplet. (Visuele splash + geluid)</p>
+                    </li>
+                </ol>
+
+                <figure class="case-figure">
+                    <img src="../img/berrypicking/drukfases.png" alt="De drukfases visueel weergeven" loading="lazy" decoding="async">
+                </figure>
+            </section>
+
+            <section class="case-section" aria-labelledby="inclusief-titel" data-reveal>
+                <h2 id="inclusief-titel">Inclusief ontwerp</h2>
+                <p>Gebruikers kiezen aan het begin hun taal via een vlag-icoon (Engels, Arabisch, Tamazight). Alle instructies en feedback worden voorgelezen. Verder kan elke voice-over opnieuw beluisterd worden via het koptelefoon-icoon Tijdens de training veranderen de controllers in 3D-handen. In de menu’s zijn deze getoond als controllers met een richtstraal.</p>
+                <figure class="case-figure">
+                    <img src="../img/berrypicking/taalselector.png" alt="Beginpagina van de training, waar de gebruiker kan kiezen tussen talen met een instructievideo rechts." loading="lazy" decoding="async">
+                </figure>
+            </section>
+
+            <section class="case-section" aria-labelledby="gamification-titel" data-reveal>
+                <h2 id="gamification-titel">Gamification</h2>
+                <p>De training is opgedeeld in twee modules die samenkomen in een examen.</p>
+
+                <ol class="fases">
+                    <li>
+                        <p class="fase-label">Module 1</p>
+                        <p>Gaat over de rijpheidbeoordeling. Er zijn drie fases: onrijp, rijp en overrijp. Rijpe bessen gaan in de groene emmer (rechts), overrijpe bessen in de blauwe emmer (links), onrijpe bessen blijven aan de struik hangen. Als feedback komt er direct een visueel symbool boven de emmer/struik met geluid.</p>
+                    </li>
+                    <li>
+                        <p class="fase-label">Module 2</p>
+                        <p>Focust op de geleidelijke druk op de trigger om geplette bessen te voorkomen.</p>
+                    </li>
+                    <li>
+                        <p class="fase-label">De Examenfase</p>
+                        <p>Combineert de geleerde skills onder tijdsdruk.</p>
+                    </li>
+                </ol>
+
+                <p>Achteraf krijgt de gebruiker een reflectiescherm te zijn met de score-visualisatie. Pas als ze een score boven 80% hebben behaald, mogen ze het veld op in de echte wereld.</p>
+
+                <figure class="case-figure">
+                    <img src="../img/berrypicking/moduleselector.png" alt="De UI van de module selector. Er zijn afbeeldingen te zien van iedere module. De middelste is geselecteerd." loading="lazy" decoding="async">
+                </figure>
+            </section>
+
+            <section class="case-section" aria-labelledby="doelen-titel" data-reveal>
+                <h2 id="doelen-titel">Behaalde UX-doelen</h2>
+                <ul class="results">
+                    <li><p>Dankzij het gebruik van één knop kan de doelgroep zonder enige VR-ervaring aan de slag.</p></li>
+                    <li><p>Door de combinatie van audio, pictogrammen en haptiek is de training taal-onafhankelijk.</p></li>
+                </ul>
+            </section>
+        </article>
+
+        <nav class="case-next" aria-label="Meer projecten" data-reveal>
+            <a class="case-next-link" href="./bullseye.html">
+                <span class="eyebrow">Zie meer projecten · Volgend project</span>
+                <span class="case-next-title">Bullseye</span>
+            </a>
+            <a class="button button--ghost" href="../index.html#projecten">Alle projecten</a>
+        </nav>
+    </main>
+
+    <footer id="contact">
+        <h2>Laura van der Gragt</h2>
+        <address>
+            <p>
+                <span lang="en">Let's get in contact!</span> Ik ben te bereiken via
+                <a href="mailto:vandergragtlaura@gmail.com">vandergragtlaura@gmail.com</a>, of via
+                <a href="https://www.linkedin.com/in/laura-van-der-gragt/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opent in een nieuw tabblad)</span></a>.
+            </p>
+        </address>
+    </footer>
+
+    <script src="../js/script.js" defer></script>
+</body>
+
+</html>
