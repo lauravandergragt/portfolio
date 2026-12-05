@@ -1,3 +1,4 @@
+
 /* ==========================================================================
    Homepage
    ========================================================================== */
@@ -307,9 +308,17 @@ main > section + section {
 }
 
 /* ==========================================================================
-   Over mij: grid direct op de <section>
+   Over mij
    ========================================================================== */
 .about {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem clamp(2rem, 5vw, 4rem);
+}
+
+/* Wrapper om kop, alinea's en knop: de sticky kop blijft binnen deze ouder
+   en stopt dus bij de knop, vóór het fotoblok. */
+.about-intro {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 1.25rem clamp(2rem, 5vw, 4rem);
@@ -321,12 +330,12 @@ main > section + section {
     margin-bottom: 1rem;
 }
 
-.about > p {
+.about-intro > p {
     max-width: 62ch;
     color: var(--text-muted);
 }
 
-.about > .button {
+.about-intro > .button {
     justify-self: start;
     margin-top: .5rem;
 }
@@ -468,41 +477,36 @@ html[data-motion="paused"] .roles li {
         grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
     }
 
-    /* Kop: kolom 1, over precies de rijen van de tekst + knop (rij 1 t/m 4) */
+    .about-intro {
+        grid-column: 1 / -1;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+        align-items: start;
+    }
+
     .about-lead {
         grid-column: 1;
-        grid-row: 1 / 5;
-        align-self: start; /* nodig: anders rekt het item op tot de volle gridhoogte en kan sticky niet bewegen */
+        grid-row: 1 / span 4;
     }
 
-    /* Tekst en knop expliciet op rij 1 t/m 4 in kolom 2 */
-    .about > p,
-    .about > .button {
+    .about-intro > p,
+    .about-intro > .button {
         grid-column: 2;
     }
-    .about > p:nth-of-type(1) { grid-row: 1; }
-    .about > p:nth-of-type(2) { grid-row: 2; }
-    .about > p:nth-of-type(3) { grid-row: 3; }
-    .about > .button          { grid-row: 4; }
 
-    /* Fotoblok begint op rij 5: hier stopt de sticky kop */
     .aboutphoto {
         grid-column: 1 / -1;
-        grid-row: 5;
     }
 
     .about > section:nth-of-type(1) {
         grid-column: 1;
-        grid-row: 6;
     }
 
     .about > section:nth-of-type(2) {
         grid-column: 2;
-        grid-row: 6;
     }
 }
 
-/* Sticky alleen op grote schermen, en alleen als het scherm hoog genoeg is */
+/* Sticky alleen op grote en voldoende hoge schermen */
 @media (min-width: 60em) and (min-height: 36em) {
     .about-lead {
         position: sticky;
