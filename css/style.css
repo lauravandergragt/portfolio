@@ -331,34 +331,178 @@ html:not(.js) .motion-toggle-item {
 }
 
 /* ==========================================================================
-   8. Footer
+   8. Footer = contactblok (#contact)
+   Gescoped op body > footer, zodat footers binnen artikelen niet meedoen.
    ========================================================================== */
-footer {
+body > footer {
+    position: relative;
+    isolation: isolate;
     width: min(100% - 2 * var(--gutter), var(--max));
     margin: clamp(3rem, 8vw, 6rem) auto 0;
-    padding-block: clamp(4rem, 10vw, 7rem);
+    padding-block: clamp(4rem, 10vw, 7rem) clamp(1.5rem, 4vw, 2.5rem);
     border-top: 1px solid var(--line);
     text-align: center;
 }
 
-footer h2 {
-    padding-bottom: 1rem;
-    font-size: clamp(2rem, 1.4rem + 2.5vw, 3rem);
+/* Zachte gloed achter het blok; blijft binnen de footer, dus geen horizontale scroll */
+body > footer::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(40rem 22rem at 50% 0%, rgb(116 140 109 / .2), transparent 70%);
+    pointer-events: none;
 }
 
-footer address {
-    max-width: 38rem;
+@media (prefers-reduced-motion: no-preference) {
+    body > footer::before {
+        animation: contact-glow 9s ease-in-out infinite alternate;
+    }
+}
+
+body > footer .eyebrow {
+    margin-bottom: .75rem;
+}
+
+body > footer h2 {
+    padding-bottom: 1rem;
+    font-size: clamp(2.25rem, 1.4rem + 4vw, 4.5rem);
+    line-height: 1.05;
+}
+
+.contact-lead {
+    max-width: 36rem;
     margin-inline: auto;
+    font-size: clamp(1.05rem, 1rem + .4vw, 1.25rem);
     color: var(--text-muted);
+}
+
+body > footer address {
+    max-width: 40rem;
+    margin: clamp(2rem, 5vw, 3rem) auto 0;
+    text-align: left;
+}
+
+.contact-list {
+    display: grid;
+    gap: .75rem;
+}
+
+.contact-list li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    align-items: stretch;
+}
+
+.contact-list .button {
+    flex: 0 0 auto;
+}
+
+.contact-link {
+    flex: 1 1 16rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 1rem;
+    align-items: center;
+    min-height: 3.5rem;
+    padding: .85rem 1.4rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 14px;
+    color: var(--text);
+    text-decoration: none;
+    transition: background-color .4s var(--ease), color .4s var(--ease), border-color .4s var(--ease);
+}
+
+/* Pijl is decoratief (lege alt-tekst) */
+.contact-link::after {
+    content: "↗";
+    content: "↗" / "";
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    font-size: 1.4rem;
+    line-height: 1;
+    transition: transform .4s var(--ease);
+}
+
+.contact-label {
+    font-size: .75rem;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    line-height: 1.5;
+    color: var(--sage-light);
+    transition: color .4s var(--ease);
+}
+
+.contact-value {
+    font-size: clamp(1.05rem, .95rem + .6vw, 1.3rem);
+    line-height: 1.4;
     overflow-wrap: anywhere;
 }
 
-footer a {
-    color: var(--text);
+.contact-link:hover {
+    background-color: var(--text);
+    border-color: var(--text);
+    color: var(--bg);
 }
 
-footer a:hover {
-    text-decoration-color: var(--sage-light);
+.contact-link:hover .contact-label {
+    color: var(--sage-deep); /* ±5,6:1 op --text */
+}
+
+.contact-link:hover::after,
+.contact-link:focus-visible::after {
+    transform: translate(.2em, -.2em);
+}
+
+.copy-btn.is-copied {
+    background-color: var(--text);
+    border-color: var(--text);
+    color: var(--bg);
+}
+
+html:not(.js) .copy-btn {
+    display: none;
+}
+
+@media (max-width: 36em) {
+    .contact-list .button {
+        flex: 1 1 100%;
+    }
+}
+
+/* Bevestiging van het kopiëren: zichtbaar én voorgelezen (<output> is een live region) */
+.copy-status {
+    display: block;
+    min-height: 1.6em;
+    margin-top: 1rem;
+    font-size: .95rem;
+    color: var(--sage-light);
+}
+
+.footer-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0 1.5rem;
+    margin-top: clamp(2rem, 5vw, 3.5rem);
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+    font-size: .9rem;
+    color: var(--text-muted);
+}
+
+.footer-meta a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: inherit;
+    transition: color .3s var(--ease);
+}
+
+.footer-meta a:hover {
+    color: var(--text);
 }
 
 /* ==========================================================================
@@ -399,6 +543,11 @@ footer a:hover {
     }
 }
 
+/* html zelf zat er niet bij: daardoor bleef scroll-behavior: smooth actief bij gepauzeerde animaties */
+html[data-motion="paused"] {
+    scroll-behavior: auto;
+}
+
 html[data-motion="paused"] *,
 html[data-motion="paused"] *::before,
 html[data-motion="paused"] *::after {
@@ -411,4 +560,12 @@ html[data-motion="paused"] *::after {
 .js[data-motion="paused"] [data-reveal] {
     opacity: 1;
     transform: none;
+}
+
+/* ==========================================================================
+   11. Keyframes
+   ========================================================================== */
+@keyframes contact-glow {
+    from { opacity: .55; }
+    to   { opacity: 1; }
 }

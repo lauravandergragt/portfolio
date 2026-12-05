@@ -284,6 +284,22 @@ main {
 }
 
 /* ==========================================================================
+   Benummering: bodylettertype en stijl zoals de nummers op index (nooit Milesdane)
+   Geldt voor stappen, kerninzichten en storyboard. Koppen en knoppen blijven Milesdane.
+   font-synthesis: weight is nodig omdat koppen font-synthesis uitzetten (erft door
+   naar h4::before) en alleen Roboto Light is geladen: zo blijft het nummer vet.
+   ========================================================================== */
+.steps li::before,
+.key-points li::before,
+.storyboard h4::before {
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-synthesis: weight;
+    font-variant-numeric: tabular-nums lining-nums;
+    letter-spacing: .02em;
+}
+
+/* ==========================================================================
    Genummerde stappen
    ========================================================================== */
 .steps {
@@ -307,7 +323,6 @@ main {
 .steps li::before {
     content: counter(step, decimal-leading-zero);
     content: counter(step, decimal-leading-zero) / "";
-    font-family: var(--font-display);
     font-size: 1.4rem;
     line-height: 1.4;
     color: var(--accent);
@@ -336,7 +351,6 @@ main {
     content: counter(point, decimal-leading-zero) / "";
     display: block;
     margin-bottom: .5rem;
-    font-family: var(--font-display);
     font-size: 1.25rem;
     color: var(--accent);
 }
@@ -421,7 +435,6 @@ main {
 .storyboard h4::before {
     content: counter(story) ":";
     content: counter(story) ":" / "";
-    font-family: var(--font-body);
     color: var(--accent);
 }
 

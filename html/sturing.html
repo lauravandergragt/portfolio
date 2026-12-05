@@ -182,18 +182,40 @@
         </nav>
     </main>
 
-    <footer id="contact">
-        <h2>Laura van der Gragt</h2>
+    <footer id="contact" aria-labelledby="contact-titel">
+        <p class="eyebrow">Contact</p>
+        <h2 id="contact-titel" tabindex="-1">Interesse? </h2>
+        <p class="contact-lead">Let's get a coffee!</p>
+
         <address>
-            <p>
-                <span lang="en">Let's get in contact!</span> Ik ben te bereiken via
-                <a href="mailto:vandergragtlaura@gmail.com">vandergragtlaura@gmail.com</a>, of via
-                <a href="https://www.linkedin.com/in/laura-van-der-gragt/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opent in een nieuw tabblad)</span></a>.
-            </p>
+            <ul class="contact-list">
+                <li>
+                    <a class="contact-link" href="mailto:vandergragtlaura@gmail.com">
+                        <span class="contact-label">E-mail</span>
+                        <span class="contact-value">vandergragtlaura@gmail.com</span>
+                    </a>
+                    <button type="button" class="button button--ghost copy-btn" data-copy="vandergragtlaura@gmail.com">Kopieer e-mailadres</button>
+                </li>
+                <li>
+                    <a class="contact-link" href="https://www.linkedin.com/in/laura-van-der-gragt/" target="_blank" rel="noopener noreferrer">
+                        <span class="contact-label">LinkedIn</span>
+                        <span class="contact-value">linkedin.com/in/laura-van-der-gragt</span>
+                        <span class="sr-only">(opent in een nieuw tabblad)</span>
+                    </a>
+                </li>
+            </ul>
         </address>
+
+        <output class="copy-status" id="copy-status"></output>
+
+        <p class="footer-meta">
+            <small>© 2026 Laura van der Gragt</small>
+            <a href="#main">Terug naar boven</a>
+        </p>
     </footer>
 
     <script src="../js/script.js" defer></script>
+    <script src="../js/contact.js" defer></script>
 </body>
 
 </html>

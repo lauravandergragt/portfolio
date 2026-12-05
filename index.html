@@ -144,7 +144,7 @@
                 <p data-reveal>Naast ontwerpen ontspan ik het liefst met een goed boek en een warme chocolademelk. Bij voorkeur een klassieker zoals Sherlock Holmes. Daarnaast maak ik graag foto’s, waarvan een aantal recenten hieronder te zien zijn.</p>
                 <a class="button" href="mailto:vandergragtlaura@gmail.com" data-reveal><span lang="en">Let's get in contact!</span></a>
             </div>
-            
+
             <ul class="aboutphoto">
                 <li data-reveal><img src="./img/about-photos/6R4A8040 2.jpeg" alt="Persoonlijke foto met groen op de achtergrond" loading="lazy" decoding="async"></li>
                 <li data-reveal><img src="./img/about-photos/4676ab21-da61-4641-99f3-21b4b6122772.JPG" alt="Foto van de zee bij zonsondergang" loading="lazy" decoding="async"></li>
@@ -237,15 +237,36 @@
         </section>
     </main>
 
-    <footer id="contact">
-        <h2>Laura van der Gragt</h2>
+    <footer id="contact" aria-labelledby="contact-titel">
+        <p class="eyebrow">Contact</p>
+        <h2 id="contact-titel" tabindex="-1">Interesse? </h2>
+        <p class="contact-lead">Let's get a coffee!</p>
+
         <address>
-            <p>
-                <span lang="en">Let's get in contact!</span> Ik ben te bereiken via
-                <a href="mailto:vandergragtlaura@gmail.com">vandergragtlaura@gmail.com</a>, of via
-                <a href="https://www.linkedin.com/in/laura-van-der-gragt/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opent in een nieuw tabblad)</span></a>.
-            </p>
+            <ul class="contact-list">
+                <li>
+                    <a class="contact-link" href="mailto:vandergragtlaura@gmail.com">
+                        <span class="contact-label">E-mail</span>
+                        <span class="contact-value">vandergragtlaura@gmail.com</span>
+                    </a>
+                    <button type="button" class="button button--ghost copy-btn" data-copy="vandergragtlaura@gmail.com">Kopieer e-mailadres</button>
+                </li>
+                <li>
+                    <a class="contact-link" href="https://www.linkedin.com/in/laura-van-der-gragt/" target="_blank" rel="noopener noreferrer">
+                        <span class="contact-label">LinkedIn</span>
+                        <span class="contact-value">linkedin.com/in/laura-van-der-gragt</span>
+                        <span class="sr-only">(opent in een nieuw tabblad)</span>
+                    </a>
+                </li>
+            </ul>
         </address>
+
+        <output class="copy-status" id="copy-status"></output>
+
+        <p class="footer-meta">
+            <small>© 2026 Laura van der Gragt</small>
+            <a href="#main">Terug naar boven</a>
+        </p>
     </footer>
 
     <script src="./js/script.js" defer></script>
