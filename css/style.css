@@ -16,10 +16,11 @@
     --line-strong: rgb(242 242 242 / .4); /* randen van bedienbare elementen (≥3:1) */
     --focus: #F2F2F2;
 
+    /* Typografie
        "Cijfers" staat vooraan in beide stacks, maar bevat dankzij unicode-range
        alleen cijfers en breuktekens (zie sectie 2). Alle andere tekens vallen
        door naar Montella / BodoniXT, dus letters en leestekens veranderen niet. */
-    --font-display: "Cijfers", "Montella", Georgia, "Times New Roman", serif;
+    --font-display: "Cijfers", "Milesdane", Georgia, "Times New Roman", serif;
     --font-body: "Cijfers", "BodoniXT", "Helvetica Neue", Arial, sans-serif;
 
     /* Beweging en layout */
@@ -41,7 +42,7 @@
 
 /* headers */
 @font-face {
-    font-family: "Montella";
+    font-family: "Milesdane";
     src: url("../fonts/Milesdane.otf") format("opentype");
     font-weight: 400;
     font-display: swap;
@@ -128,6 +129,8 @@ img {
     width: 100%;
     max-width: 100%;
     height: auto;
+
+    pointer-events: none;
 }
 
 ul, ol, menu {
